@@ -1,0 +1,13 @@
+id,name,sensitivity
+S-SECRETS,Secrets Vault,critical
+S-PAYROLL,Payroll DB,critical
+S-PROD,Production AWS,critical
+S-CRM,CRM,high
+S-HRIS,HRIS,high
+S-REPO,Code Repo,high
+S-VPN,VPN Gateway,high
+S-DEPLOY,Deploy Pipeline,high
+S-EMAIL,Corporate Email,medium
+S-WIKI,Internal Wiki,medium
+S-TIME,Time Tracking,low
+S-WIFI,Guest WiFi,low

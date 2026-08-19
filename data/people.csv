@@ -1,0 +1,63 @@
+id,name,title,status,term_date,team_id
+P-001,Liam Knox,Software Engineer,active,,T-ENG
+P-002,Lucy Quinn,Staff Engineer,active,,T-ENG
+P-003,Kyle Marsh,Software Engineer,active,,T-ENG
+P-004,Cole Crane,Software Engineer,active,,T-ENG
+P-005,Liam Vance,Software Engineer,active,,T-ENG
+P-006,Lucy Lowe,Staff Engineer,active,,T-ENG
+P-007,Ben Frost,Software Engineer,active,,T-ENG
+P-008,Lucy Dane,QA Engineer,active,,T-ENG
+P-009,Ava Stone,Engineering Manager,active,,T-ENG
+P-010,Jonas Knox,IT Manager,active,,T-IT
+P-011,Kai Rhodes,IT Support,active,,T-IT
+P-012,Ethan Brooks,Systems Administrator,active,,T-IT
+P-013,Priya Sloan,Systems Administrator,active,,T-IT
+P-014,Mia Dane,Platform Engineer,active,,T-IT
+P-015,Lena Vance,Systems Administrator,active,,T-IT
+P-016,Ines Reyes,Platform Engineer,active,,T-IT
+P-017,Ada Frost,Platform Engineer,active,,T-IT
+P-018,Mia Wells,Security Engineer,active,,T-SEC
+P-019,Ethan Wells,CISO,active,,T-SEC
+P-020,Lena Knox,Security Engineer,active,,T-SEC
+P-021,Ines Sloan,Compliance Lead,active,,T-SEC
+P-022,Marco Sloan,SOC Analyst,active,,T-SEC
+P-023,Vera Knox,Financial Analyst,active,,T-FIN
+P-024,Mira Stone,Accountant,active,,T-FIN
+P-025,Ivy Dane,Financial Analyst,active,,T-FIN
+P-026,Finn Marsh,FP&A Lead,active,,T-FIN
+P-027,Kyle Rhodes,Financial Analyst,active,,T-FIN
+P-028,Lucy Cole,Accountant,active,,T-FIN
+P-029,Omar Knox,People Ops,active,,T-HR
+P-030,Kai Page,Recruiter,active,,T-HR
+P-031,Kai Frost,People Ops,active,,T-HR
+P-032,Roy Dane,HR Manager,active,,T-HR
+P-033,Ruby Quinn,HR Business Partner,active,,T-HR
+P-034,Nico Marsh,HR Business Partner,active,,T-HR
+P-035,Nico Page,SDR,active,,T-SAL
+P-036,Cole Brooks,Sales Manager,active,,T-SAL
+P-037,Lucy Quinn,SDR,active,,T-SAL
+P-038,Ethan Cole,Sales Manager,active,,T-SAL
+P-039,Leo Stone,Account Executive,active,,T-SAL
+P-040,Mira Vance,Sales Manager,active,,T-SAL
+P-041,Lena Reyes,Marketing Manager,active,,T-MKT
+P-042,Ravi Knox,Marketing Manager,active,,T-MKT
+P-043,Kyle Hale,Content Marketer,active,,T-MKT
+P-044,Gus Rhodes,Growth Lead,active,,T-MKT
+P-045,Iris Crane,Content Marketer,active,,T-MKT
+P-046,Sam Reed,Brand Designer,active,,T-MKT
+P-047,Elsa Stone,Facilities,active,,T-OPS
+P-048,Ines Pike,Operations Analyst,active,,T-OPS
+P-049,Leo Sloan,Procurement,active,,T-OPS
+P-050,Cleo Lowe,Procurement,active,,T-OPS
+P-051,Mira Rhodes,Operations Analyst,active,,T-OPS
+P-052,Liam Hale,Ops Manager,active,,T-OPS
+P-053,Noah Wells,Facilities,terminated,2026-05-20,T-OPS
+P-054,Zoe Marsh,Account Executive,terminated,2026-03-18,T-SAL
+P-055,Tara Marsh,Brand Designer,terminated,2026-02-02,T-MKT
+P-056,Ravi Reyes,Contractor - Engineering Manager,active,,T-ENG
+P-057,Cleo Frost,Contractor - Brand Designer,active,,T-MKT
+P-058,Omar Sloan,Contractor - Facilities,active,,T-OPS
+P-059,Ravi Dane,IT Support,terminated,2026-04-09,T-IT
+P-060,Theo Wells,IT Support,terminated,2026-06-30,T-IT
+P-061,Jonas Reed,IT Support,terminated,2026-07-14,T-IT
+P-062,Cole Marsh,Security Engineer,active,,T-SEC

@@ -1,0 +1,4 @@
+source_id,target_id,via
+S-DEPLOY,S-SECRETS,pipeline can rotate deployment secrets
+S-REPO,S-PROD,CI can deploy to production
+S-HRIS,S-PAYROLL,HRIS feeds payroll

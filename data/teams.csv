@@ -1,0 +1,9 @@
+id,name,department
+T-ENG,Engineering,Technology
+T-IT,IT Operations,Technology
+T-SEC,Security,Technology
+T-FIN,Finance,Corporate
+T-HR,People,Corporate
+T-SAL,Sales,Revenue
+T-MKT,Marketing,Revenue
+T-OPS,Operations,Corporate
