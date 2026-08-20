@@ -1,48 +1,71 @@
-# HydraGuard — Live Demo Script (~90 seconds)
+# HydraGuard — Video Script (spoken teleprompter)
 
-**Stage: open the dashboard at `http://127.0.0.1:8000`.** Dark "threat-constellation"
-view: scan stats up top, findings list left, force graph right.
+Read at a calm pace, ~120–140 wpm. On-screen cues are in `[brackets]`.
+Runtime ~1:45. A 60-second trim is noted at the bottom.
 
-### 0:00–0:10 — The hook (orphaned admin access)
-> "Spreadsheets track HR status and IT grants in two different systems. Nobody
-> joins them. So nobody notices that **three terminated employees still have
-> admin on our most critical systems.**"
+---
 
-- Click the **Orphaned Access** filter. Point at the three `critical` cards
-  (Secrets Vault / Payroll DB / Production AWS).
-- Click the first card → the graph dims everything except that leaver and the
-  critical system they still touch. "This person left months ago. The grant is
-  still live."
+**[0:00 — show two side-by-side CSVs: people.csv / access.csv]**
 
-### 0:10–0:35 — The 'wait, how?' moment (escalation path)
-> "Here's the one that keeps me up. This contractor holds only **low-tier**
-> grants — CRM read, deploy-pipeline write. Nothing scary. But watch."
+"HR knows who left the company. IT knows who still has access. But nothing ever
+connects those two lists — so when someone is terminated, their system keys
+often just… stay. That gap is where access risk hides."
 
-- Click **Escalation Path** filter → single `high` card.
-- Click it. The animated dashed path lights up:
-  `P-056 → Deploy Pipeline → Secrets Vault`.
-- "Their deploy write can *rotate deployment secrets*. A contractor with no
-  critical grant reaches the vault through a **chain** no row-based audit ever
-  sees. We found it with HydraDB's native `algo.MSpaths` procedure — a single
-  bounded path query over the whole graph, not a hand-rolled traversal."
+**[0:15 — show schema card: Person → HAS_ACCESS → System, Person → MEMBER_OF → Team, System → CAN_REACH → System]**
 
-### 0:35–0:55 — Two more, fast
-- **Over-Permissioned Team**: "IT Operations — **73%** of members are admins on
-  a high/critical system. That's not one careless grant, it's a whole team one
-  clone away from total compromise."
-- **Stale Admin**: "And this admin grant is **520 days** old with no recorded
-  review. It should have been re-certified a year ago."
+"Row-by-row audits can't see *chains* of access. No single grant looks
+dangerous — but a low-privilege person who reaches a critical system through
+three hops is completely invisible to a spreadsheet. You need a graph."
 
-### 0:55–1:30 — Why this is real, not a toy
-> "This isn't a CSV with clever formulas. It's a **knowledge graph**: Person,
-> Team, System as nodes; membership, access, and *system-to-system reachability*
-> as edges. HydraDB stores it on object storage and answers OpenCypher. The
-> four risks are just Cypher patterns — orphaned edges, native path search,
-> team aggregation, grant age. We tried the **live node first** and fall back to
-> an identical pure-Python analyzer only if it's unreachable, so judging never
-> sees an empty screen."
+**[0:32 — show terminal: `python run.sh`, then a snippet of `algo.MSpaths(...)` from queries.py]**
 
-- Gesture at the graph: "One ontology. Four relationship-only risks. That's
-  enterprise context, queryable."
+"That's why we built HydraGuard on HydraDB — a graph database powered by
+GraphBLAS. The killer feature is native path procedures. Our escalation
+detector calls `algo.MSpaths` once, and resolves every low-privilege person to
+every critical system against a compiled topology — not a slow, variable-length
+crawl."
 
-**Total: ~90s.** Closes on architecture + the HydraDB differentiator.
+**[0:52 — show the four finding cards lighting up: 5 orphaned / 1 escalation / 1 over-permissioned / 5 stale, 3 critical]**
+
+"Four risks surface automatically. Orphaned access — terminated, but still
+granted. Escalation paths — chained reach into critical systems.
+Over-permissioned teams — majority admins by accident. And stale admin — grants
+older than four hundred days with no review."
+
+**[1:12 — show `/api/health` returning `{"source":"live"}`, then the force-directed graph with one escalation path highlighted]**
+
+"And this isn't a mock. The dashboard is querying a real HydraDB node — source
+live, eighty-two nodes, two-hundred-seventy-nine edges. The live analyzer
+returns findings *identical* to our offline fallback. Graph-native, verifiable,
+and fast."
+
+**[1:35 — show HydraGuard logo / title card]**
+
+"HydraGuard turns the HR-slash-IT join problem into a single query. Hack Hydra
+2026 — Track Zero One."
+
+**[1:45 — end]**
+
+---
+
+## 60-second trim
+
+Drop the schema card (0:15) and merge its point into the hook, and shorten the
+live-proof line:
+
+- 0:00–0:12 — hook + "spreadsheets can't see chains of access; you need a graph."
+- 0:12–0:30 — HydraDB + `algo.MSpaths` (keep the terminal cue).
+- 0:30–0:45 — the four findings (keep the cards cue).
+- 0:45–0:55 — "not a mock: real HydraDB node, source live, 82 nodes / 279 edges,
+  identical to fallback."
+- 0:55–1:00 — close on title card.
+
+## Talking points if asked
+
+- **Why not Neo4j?** "HydraDB's GraphBLAS backend plus native `algo.MSpaths`
+  gives indexed, many-source/path resolution in a single call."
+- **Test set:** 5 terminated leavers, 1 escalation chain, 1 over-permissioned
+  team (~73% admins), 5 stale admins (oldest 520 days) — all planted and caught.
+- **Resilience:** backend tries the live node first, falls back to an identical
+  pure-Python analyzer only if the node is unreachable, so the screen is never
+  empty.
